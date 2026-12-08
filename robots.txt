@@ -1,0 +1,30 @@
+# Search engines and AI assistants are welcome to crawl this portfolio.
+User-agent: *
+Allow: /
+
+# AI search & answer engines (explicitly allowed)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+Sitemap: https://kamran-portfolio-mu.vercel.app/sitemap.xml

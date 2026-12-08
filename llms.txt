@@ -1,0 +1,22 @@
+# Miangul Kamran Jouhar — WordPress Developer
+
+> Miangul Kamran Jouhar (Kamran Jouhar) is a WordPress developer from Peshawar, Pakistan. He builds and maintains booking, e-learning and marketplace websites for UK medical education providers, including Manchester Medical Academy (October 2025 – present, remote). Previously web developer at the SID (Secured IoT Devices) Lab, UET Peshawar (March – September 2025). BS Computer Science student at UET Peshawar (expected 2027).
+
+Skills: custom WordPress themes and child themes, custom plugins, WooCommerce, Stripe, Elementor Pro, Gutenberg, Tutor LMS, LearnPress, Directorist, PHP, JavaScript, HTML, CSS, MySQL, Next.js, React, page speed optimisation (LiteSpeed Cache), on-page and technical SEO.
+
+Contact: kamranjouhar37@gmail.com · LinkedIn: https://www.linkedin.com/in/miangul-kamran-jouhar-8928a7298/
+
+## Portfolio
+
+- [Portfolio home](https://kamran-portfolio-mu.vercel.app/): projects, services, about and contact
+
+## Projects
+
+- [Manchester Medical Academy](https://manchestermedicalacademy.co.uk/): WooCommerce course-booking site for ultrasound and emergency-medicine courses
+- [MAPS Courses](https://mapscourses.co.uk/): procedural-skills courses with Stripe checkout (Elementor Pro, WooCommerce)
+- [MedCPD](https://medcpd.co.uk/): CPD course marketplace for UK doctors (Directorist)
+- [HALO Courses](https://halocourses.co.uk/): HALO procedures training booking site (WooCommerce, Stripe)
+- [MLA Mastery](https://mlamastery.co.uk/): UKMLA AKT and PLAB 1 video-learning platform (Tutor LMS, custom child theme and plugin)
+- [KMU Mock Exams](https://kmu-mock-exams.vercel.app/): Next.js timed mock-exam app with 2,752 MCQs
+- [CourseLink](https://course-link.co.uk/): NHS training marketplace and skills passport (custom WordPress theme)
+- [Medical Minds](https://medicalminds.co.uk/): free online emergency-medicine academy (LearnPress)
