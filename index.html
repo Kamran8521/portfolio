@@ -264,7 +264,7 @@ img,svg{display:block}
 .stats{display:flex;gap:16px;flex-wrap:wrap;margin-top:26px}
 .stat{border:2px dashed var(--line);border-radius:8px;padding:10px 18px;min-width:120px}
 .stat b{display:block;font-family:var(--marker);font-weight:400;font-size:34px;line-height:1}
-.stat span{font-family:var(--hand);font-size:19px;color:var(--ink-soft)}
+.stat>span{font-family:var(--hand);font-size:19px;color:var(--ink-soft)}
 .steps{list-style:none;counter-reset:s}
 .steps li{counter-increment:s;position:relative;padding:16px 0 16px 64px;border-bottom:1.5px dashed #bbb}
 .steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:14px;font-family:var(--marker);font-size:26px;width:48px;height:48px;display:grid;place-items:center;border:2px solid var(--line);border-radius:50%;background:#fff}
@@ -307,10 +307,76 @@ footer{padding:120px clamp(16px,4vw,40px) 40px;text-align:center;overflow:hidden
 .foot nav a:hover{text-decoration:underline wavy var(--yellow)}
 .foot small{font-family:var(--body);font-weight:300;font-size:14px;color:var(--ink-soft)}
 
+/* ---------- EFFECTS ---------- */
+/* headings wipe in, then the highlighter draws itself */
+.head h2{clip-path:inset(-.3em -.3em -.3em -.3em);transition:clip-path .9s cubic-bezier(.65,0,.2,1) .1s}
+.js .rv:not(.in) h2{clip-path:inset(-.3em 100% -.3em -.3em)}
+.head h2 mark{background:linear-gradient(var(--yellow),var(--yellow)) 0 78%/100% 35% no-repeat;transition:background-size .6s cubic-bezier(.65,0,.2,1) .7s}
+.js .rv:not(.in) h2 mark{background-size:0 35%}
+/* hero name + stat digits pop in one by one */
+.pop{display:inline-block;animation:pop .6s cubic-bezier(.2,1.6,.4,1) both;animation-delay:calc(var(--i)*70ms + var(--d,0ms));animation-play-state:paused}
+.go .pop,.in .pop{animation-play-state:running}
+@keyframes pop{from{opacity:0;transform:translateY(.5em) scale(.6);filter:blur(6px)}}
+/* project cards: skeleton, reveal, 3D tilt */
+.frame.loading::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.85) 50%,transparent 70%) 0 0/220% 100% no-repeat;animation:skel 1.3s linear infinite}
+@keyframes skel{from{background-position:160% 0}to{background-position:-60% 0}}
+.frame img{transition:opacity .5s,filter .6s}
+.frame.loading img{opacity:0;filter:blur(12px)}
+@media (hover:hover){
+  .work:hover .frame{transform:perspective(900px) translateY(-6px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition-duration:.18s,.35s}
+  .visit i,.btn i{transition:transform .25s cubic-bezier(.2,1.6,.4,1)}
+  .visit:hover i{transform:translate(4px,-4px)}
+  .btn:hover i{transform:translateX(6px)}
+}
+.visit i,.btn i{display:inline-block;font-style:normal}
+/* sketch -> live slider */
+.ba{--p:50%;position:relative;max-width:980px;margin:0 auto;aspect-ratio:800/501;border:2px solid var(--line);border-radius:4px;overflow:hidden;background:#fff;box-shadow:8px 10px 0 var(--ink)}
+.ba>img,.ba>svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba>svg{background:var(--paper);clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.ba-line{position:absolute;top:0;bottom:0;left:var(--p);width:3px;margin-left:-1.5px;background:var(--ink);pointer-events:none}
+.ba-line b{position:absolute;top:50%;left:50%;width:52px;height:52px;margin:-26px 0 0 -26px;display:grid;place-items:center;background:var(--yellow);border:2px solid var(--ink);border-radius:50%;box-shadow:2px 2px 0 var(--ink);font-family:var(--marker);font-weight:400;font-size:18px;transition:transform .2s}
+.ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.ba input:active~.ba-line b{transform:scale(.9)}
+.ba input:focus-visible~.ba-line b{outline:3px solid var(--wp);outline-offset:3px}
+.ba-tag{position:absolute;bottom:12px;font-family:var(--hand);font-weight:700;font-size:19px;padding:0 12px;border:1.6px solid var(--ink);background:#fff;pointer-events:none;transition:opacity .25s}
+.ba-tag.l{left:12px;transform:rotate(-2deg)}.ba-tag.r{right:12px;background:var(--yellow);transform:rotate(2deg)}
+.ba-cap{text-align:center;margin-top:30px;font-family:var(--hand);font-size:20px;color:var(--ink-soft)}
+.ba-cap a{border-bottom:1.6px solid var(--ink);color:var(--ink)}
+/* dot portrait */
+.dots{display:none;width:min(300px,78%);aspect-ratio:1;cursor:pointer;touch-action:pan-y}
+.has-dots .dots{display:block}.book .left.has-dots svg{display:none}
+/* form: shake, dissolve, label swap, drawn tick */
+.field.bad input,.field.bad textarea{border-bottom-color:var(--red)}
+.field.shake{animation:shake .4s}
+@keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+.err{display:none;font-family:var(--hand);font-size:18px;line-height:1.2;color:#c11a22;margin-top:4px}
+.field.bad .err{display:block}
+.dissolve .field input,.dissolve .field textarea{animation:dissolve .5s forwards}
+@keyframes dissolve{to{color:transparent;filter:blur(8px);transform:translateY(-8px);opacity:0}}
+.lbl{display:inline-block;transition:transform .18s,opacity .18s,filter .18s}
+.lbl.out{transform:translateY(-10px);opacity:0;filter:blur(4px)}
+.lbl.pre{transform:translateY(10px);opacity:0;filter:blur(4px);transition:none}
+.busy .lbl{background:linear-gradient(100deg,var(--ink) 35%,#b9a400 50%,var(--ink) 65%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shim 1.2s linear infinite}
+@keyframes shim{from{background-position:150% 0}to{background-position:-100% 0}}
+.tick{display:inline-block;width:26px;height:26px;vertical-align:-6px;margin-right:8px;fill:none;stroke:#2f8a3a;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.tick path{stroke-dasharray:1;animation:draw .5s ease-out both}
+.tick path+path{animation-delay:.4s;animation-duration:.3s}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+/* copy email + toast */
+.mail{display:inline-flex;align-items:center;gap:8px}
+.copy{position:relative;width:34px;height:34px;border:1.6px solid var(--ink);border-radius:8px;background:#fff;cursor:pointer}
+.copy:hover{background:var(--yellow)}
+.copy svg{position:absolute;inset:6px;width:19px;height:19px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s,opacity .25s,filter .25s}
+.copy svg+svg,.copy.done svg:first-child{opacity:0;transform:scale(.4);filter:blur(4px)}
+.copy.done svg+svg{opacity:1;transform:none;filter:none}
+.toast{position:fixed;left:50%;bottom:26px;z-index:90;background:var(--ink);color:#fff;font-family:var(--hand);font-weight:700;font-size:20px;padding:6px 22px;border-radius:30px;transform:translate(-50%,24px) scale(.92);opacity:0;visibility:hidden;transition:transform .3s cubic-bezier(.2,1.4,.4,1),opacity .2s,visibility .3s}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+.confetti{position:fixed;inset:0;width:100%;height:100%;z-index:80;pointer-events:none}
+
 /* reveal on scroll */
-.rv{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
-.rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+.rv{transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.js .rv:not(.in){opacity:0;transform:translateY(30px)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv:not(.in){opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -364,10 +430,10 @@ footer{padding:120px clamp(16px,4vw,40px) 40px;text-align:center;overflow:hidden
 
   <div class="hello">
     <div class="hi">hello!! 👋</div>
-    <h1>I'M <span data-c="nameUpper">KAMRAN</span><span class="sr-only"> — Miangul Kamran Jouhar, WordPress Developer</span></h1>
+    <h1 id="heroName">I'M <span data-c="nameUpper">KAMRAN</span><span class="sr-only"> — Miangul Kamran Jouhar, WordPress Developer</span></h1>
     <p data-c="tagline">A WordPress developer building fast, bookable, easy-to-manage websites, currently powering course sites for Manchester Medical Academy.</p>
     <div class="cta">
-      <a href="#contact" class="btn btn-ink">Hire me →</a>
+      <a href="#contact" class="btn btn-ink">Hire me <i>→</i></a>
       <a class="btn btn-li js-linkedin" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4z"/></svg>LinkedIn</a>
     </div>
   </div>
@@ -393,6 +459,33 @@ footer{padding:120px clamp(16px,4vw,40px) 40px;text-align:center;overflow:hidden
         <li><h3><a href="https://course-link.co.uk/">CourseLink</a></h3><p>Free national marketplace for NHS training with a verified skills passport, now in a Greater Manchester pilot. Custom WordPress theme, Elementor.</p></li>
         <li><h3><a href="https://medicalminds.co.uk/">Medical Minds</a></h3><p>Free online emergency-medicine academy written by NHS clinicians, with lessons, quizzes and saved progress. LearnPress, WooCommerce, Astra.</p></li>
       </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SKETCH -> LIVE ================= -->
+<section class="section" id="sketch">
+  <div class="wrap">
+    <div class="head rv"><h2>From sketch to <mark>live site</mark></h2><p>go on, drag it</p></div>
+    <div class="rv">
+    <div class="ba" id="ba">
+      <img src="images/halo-courses.jpg" alt="The finished HALO Courses homepage" loading="lazy">
+      <svg viewBox="0 0 800 501" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="sketch" fill="none" stroke="#151515" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M0 86H800M0 411H800M0 462H800"/>
+        <rect x="48" y="14" width="119" height="59"/><path d="M48 14L167 73M167 14L48 73"/>
+        <path d="M376 44h50M456 44h60M545 44h55M628 44h32M688 44h54" stroke-width="5" stroke="#777"/>
+        <path d="M44 140h250" stroke-width="4" stroke="#999"/>
+        <rect x="478" y="174" width="268" height="150"/><path d="M478 174L746 324M746 174L478 324"/><circle cx="612" cy="249" r="27" fill="#ffe500"/><path d="M604 236l20 13-20 13z" fill="#151515"/>
+        <g stroke="#777"><path d="M46 292q8 -7 16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0"/><path d="M46 309q8 -7 16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0"/><path d="M46 326q8 -7 16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0"/></g>
+        <rect x="44" y="345" width="126" height="26" rx="5" fill="#ffe500"/><rect x="181" y="345" width="100" height="26" rx="5"/>
+        <path d="M44 438h130M284 438h150M523 438h160" stroke-width="4" stroke="#777"/></g>
+        <g font-family="Permanent Marker,cursive" fill="#151515"><text x="44" y="205" font-size="42">BIG HEADLINE</text><text x="44" y="252" font-size="36" fill="#777">catchy bit</text></g>
+        <g font-family="Caveat,cursive" font-weight="700" font-size="20" fill="#151515"><text x="72" y="364">book now!</text><text x="205" y="364">ask us</text><text x="186" y="52" font-size="22" fill="#e3262e">&#8592; logo</text><text x="560" y="350" font-size="22" fill="#e3262e">video goes here</text><text x="300" y="366" font-size="22" fill="#e3262e">&#8592; make it obvious</text></g></svg>
+      <span class="ba-tag l">the sketch</span><span class="ba-tag r">the real thing</span>
+      <input type="range" min="0" max="100" value="50" step="any" aria-label="Compare the sketch with the finished website">
+      <div class="ba-line" aria-hidden="true"><b>&lt; &gt;</b></div>
+    </div>
+    <p class="ba-cap">Sketch drawn for this demo. The real one is at <a href="https://halocourses.co.uk/" target="_blank" rel="noopener">halocourses.co.uk</a></p>
     </div>
   </div>
 </section>
@@ -465,15 +558,16 @@ footer{padding:120px clamp(16px,4vw,40px) 40px;text-align:center;overflow:hidden
   <div class="book rv">
     <div class="left">
       <svg viewBox="0 0 120 120" class="sketch"><use href="#face"/></svg>
+      <canvas class="dots" id="dots" role="img" aria-label="Portrait of Kamran made of dots"></canvas>
       <h3>I'M <span data-c="nameUpper"></span></h3>
       <p>got a WordPress site that needs<br>building, fixing or speeding up?</p>
     </div>
     <div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="right">
       <span class="pill-title">Let's talk!</span>
-      <form id="form">
-        <div class="field"><input name="name" placeholder="Your name" required></div>
-        <div class="field"><input name="email" type="email" placeholder="Email" required></div>
+      <form id="form" novalidate>
+        <div class="field"><input name="name" placeholder="Your name" aria-label="Your name" autocomplete="name" aria-describedby="e1" required><p class="err" id="e1">I'll need your name</p></div>
+        <div class="field"><input name="email" type="email" placeholder="Email" aria-label="Email" autocomplete="email" aria-describedby="e2" required><p class="err" id="e2">That email doesn't look right</p></div>
         <div class="field">
           <select name="type" aria-label="Project type">
             <option>New WordPress website</option>
@@ -483,13 +577,13 @@ footer{padding:120px clamp(16px,4vw,40px) 40px;text-align:center;overflow:hidden
             <option>Ongoing maintenance</option>
           </select>
         </div>
-        <div class="field"><textarea name="message" rows="3" placeholder="Tell me about the project"></textarea></div>
-        <div class="send"><button type="submit">Send it →</button></div>
+        <div class="field"><textarea name="message" rows="3" placeholder="Tell me about the project" aria-label="Tell me about the project"></textarea></div>
+        <div class="send"><button type="submit"><span class="lbl">Send it →</span></button></div>
         <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
         <div class="sent" id="sent" role="status"></div>
       </form>
       <div class="contacts">
-        <a data-c="emailLink"></a>
+        <span class="mail"><a data-c="emailLink"></a><button type="button" class="copy" id="copy" aria-label="Copy email address"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 4H5a2 2 0 0 0-2 2v10"/></svg><svg viewBox="0 0 24 24"><path d="M4 13l5 5L20 6"/></svg></button></span>
         <div class="socials" id="socials"></div>
       </div>
     </div>
@@ -506,6 +600,7 @@ footer{padding:120px clamp(16px,4vw,40px) 40px;text-align:center;overflow:hidden
     <small>© <span id="yr"></span> · built with love (and a lot of hooks)</small>
   </div>
 </footer>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 /* =========================================================
@@ -577,6 +672,8 @@ const CONFIG = {
 };
 
 /* ================= render ================= */
+// splits text into letters that pop in one by one; screen readers get the plain text
+const popText = t => `<span class="sr-only">${esc(t)}</span><span aria-hidden="true">${[...t].map((c, i) => `<span class="pop" style="--i:${i}">${esc(c)}</span>`).join('')}</span>`;
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const short = CONFIG.shortName || CONFIG.name;
@@ -608,7 +705,7 @@ $('#works').innerHTML = CONFIG.projects.map(p => {
       <div class="label"><svg><use href="#face"/></svg>${esc(p.title)}</div>
       <div class="peek">${esc(p.stack)}</div>
     </div>
-    <div class="meta"><div><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p>${p.url ? `<a class="visit" href="${esc(p.url)}" target="_blank" rel="noopener">visit site ↗</a>` : ''}</div><span class="tag">${esc(p.tag)}</span></div>
+    <div class="meta"><div><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p>${p.url ? `<a class="visit" href="${esc(p.url)}" target="_blank" rel="noopener">visit site <i>↗</i></a>` : ''}</div><span class="tag">${esc(p.tag)}</span></div>
   </article>`;
 }).join('');
 
@@ -621,7 +718,7 @@ $('#belt2').innerHTML = chips(a2.concat(a2, a2, a2));
 
 // about
 $('#aboutText').innerHTML = CONFIG.about.map(p => `<p>${p}</p>`).join('');
-$('#stats').innerHTML = CONFIG.stats.map(([b, s]) => `<div class="stat"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+$('#stats').innerHTML = CONFIG.stats.map(([b, s]) => `<div class="stat"><b>${popText(b)}</b><span>${esc(s)}</span></div>`).join('');
 $('#steps').innerHTML = CONFIG.steps.map(([h, p]) => `<li><h4>${esc(h)}</h4><p>${esc(p)}</p></li>`).join('');
 
 /* ================= WP-CLI device ================= */
@@ -729,6 +826,8 @@ $('#form').addEventListener('submit', async e => {
   e.preventDefault();
   const form = e.target, f = new FormData(form), sent = $('#sent'), btn = form.querySelector('button');
   if (f.get('_honey')) return; // bot filled the hidden field
+  const bad = [...form.querySelectorAll('[required]')].filter(i => !i.checkValidity() || !i.value.trim());
+  if (bad.length) { bad.forEach(i => markField(i, true)); bad[0].focus(); return; }
   const subject = `Portfolio enquiry: ${f.get('type')} (from ${f.get('name')})`;
   sent.style.display = 'block'; sent.textContent = '';
   if (!CONFIG.web3formsKey) { // no key yet: open the visitor's email app
@@ -737,7 +836,8 @@ $('#form').addEventListener('submit', async e => {
     location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     return;
   }
-  btn.disabled = true; btn.textContent = 'Sending…';
+  btn.disabled = true; btn.classList.add('busy'); swapLabel(btn, 'Sending…');
+  let ok = false;
   try {
     const res = await fetch('https://api.web3forms.com/submit', {
       method: 'POST',
@@ -750,14 +850,177 @@ $('#form').addEventListener('submit', async e => {
     });
     const data = await res.json().catch(() => ({}));
     if (!data.success) throw new Error(data.message || `HTTP ${res.status}`);
-    sent.textContent = "Thanks! Your message is on its way. I'll reply soon ✉️";
-    form.reset();
+    ok = true;
+    sent.innerHTML = '<svg class="tick" viewBox="0 0 28 28" aria-hidden="true"><path pathLength="1" d="M14 2.5a11.5 11.5 0 1 1-.1 0"/><path pathLength="1" d="M8.5 14.5l4 4 7.5-8.5"/></svg>' + "Thanks! Your message is on its way. I'll reply soon.";
+    confetti(btn);
+    form.classList.add('dissolve');
+    setTimeout(() => { form.reset(); form.classList.remove('dissolve'); }, reduceMotion ? 0 : 480);
   } catch (err) {
     console.warn('Form send failed:', err.message);
     sent.innerHTML = `Hmm, that didn't send. Please email me at <a href="mailto:${esc(CONFIG.email)}" style="text-decoration:underline">${esc(CONFIG.email)}</a>`;
   } finally {
-    btn.disabled = false; btn.textContent = 'Send it →';
+    btn.classList.remove('busy');
+    if (ok) { swapLabel(btn, 'Sent!'); setTimeout(() => { swapLabel(btn, 'Send it →'); btn.disabled = false; }, 2500); }
+    else { swapLabel(btn, 'Send it →'); btn.disabled = false; }
   }
+});
+
+/* ================= effects ================= */
+// hero name: letters pop in as the badge lands
+const heroSpan = $('#heroName [data-c]');
+heroSpan.setAttribute('aria-hidden', 'true'); // the h1's hidden text already has the full name
+heroSpan.innerHTML = [...heroSpan.textContent].map((c, i) => `<span class="pop" style="--i:${i};--d:450ms">${esc(c)}</span>`).join('');
+$('#heroName').classList.add('go');
+
+// project cards: shimmer until the screenshot loads, then tilt toward the mouse
+document.querySelectorAll('.frame').forEach(fr => {
+  const img = fr.querySelector('img');
+  if (img && !img.complete) {
+    fr.classList.add('loading');
+    const done = () => fr.classList.remove('loading');
+    img.addEventListener('load', done); img.addEventListener('error', done);
+  }
+  if (reduceMotion) return;
+  fr.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    const r = fr.getBoundingClientRect();
+    fr.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 12 + 'deg');
+    fr.style.setProperty('--rx', ((e.clientY - r.top) / r.height - .5) * -10 + 'deg');
+  });
+  fr.addEventListener('pointerleave', () => { fr.style.removeProperty('--rx'); fr.style.removeProperty('--ry'); });
+});
+
+// parallax on the big background word
+if (!reduceMotion) {
+  const bg = $('.bgword'); let mx = 0, my = 0;
+  const move = () => { if (scrollY < innerHeight) bg.style.translate = `${mx}px ${my + scrollY * .3}px`; };
+  addEventListener('mousemove', e => { mx = (e.clientX / innerWidth - .5) * -50; my = (e.clientY / innerHeight - .5) * -26; move(); });
+  addEventListener('scroll', move, { passive: true });
+}
+
+// sketch -> live slider: plays a little sweep the first time you see it
+{
+  const ba = $('#ba'), inp = ba.querySelector('input'), [tl, tr] = ba.querySelectorAll('.ba-tag');
+  let touched = false;
+  const set = v => { ba.style.setProperty('--p', v + '%'); tl.style.opacity = v < 18 ? 0 : 1; tr.style.opacity = v > 80 ? 0 : 1; };
+  inp.addEventListener('input', () => { touched = true; set(+inp.value); });
+  inp.addEventListener('pointerdown', () => touched = true);
+  if (!reduceMotion) {
+    set(100); inp.value = 100;
+    new IntersectionObserver(([e], o) => {
+      if (!e.isIntersecting) return; o.disconnect();
+      const t0 = performance.now() + 500;
+      requestAnimationFrame(function sweep(t) {
+        if (touched) return;
+        const k = clamp((t - t0) / 1800, 0, 1), v = 100 - 50 * (1 + 2.2 * Math.pow(k - 1, 3) + 1.2 * Math.pow(k - 1, 2));
+        set(v); inp.value = v;
+        if (k < 1) requestAnimationFrame(sweep);
+      });
+    }, { threshold: .45 }).observe(ba);
+  }
+}
+
+// dot portrait: the photo redrawn as ~5,000 dots that scatter from the cursor, or burst when tapped
+{
+  const cv = $('#dots'), left = cv.parentElement, src = $('.badge-img'), N = 112;
+  const build = () => {
+    const o = document.createElement('canvas'); o.width = o.height = N;
+    const c = o.getContext('2d', { willReadFrequently: true });
+    // cut Kamran out of the background (points are in the 600x800 photo's pixels)
+    c.fillStyle = '#fff'; c.fillRect(0, 0, N, N);
+    const X = 0, Y = 165, W = 405, f = N / W, u = src.naturalWidth / 600;
+    c.beginPath();
+    [[146,240],[152,208],[178,184],[215,178],[252,186],[276,206],[287,234],[283,262],[280,292],[272,322],[264,342],[300,350],[347,376],[341,402],[366,445],[396,525],[405,575],[0,575],[6,530],[40,445],[78,395],[118,352],[166,330],[172,306],[160,282]]
+      .forEach(([x, y], i) => c[i ? 'lineTo' : 'moveTo']((x - X) * f, (y - Y) * f));
+    c.clip();
+    c.drawImage(src, X * u, Y * u, W * u, W * u, 0, 0, N, N);
+    let px; try { px = c.getImageData(0, 0, N, N).data; } catch { return; } // opened as a local file: keep the doodle
+    const g = new Float32Array(N * N);
+    for (let i = 0; i < g.length; i++) g[i] = Math.pow((px[i*4]*.3 + px[i*4+1]*.59 + px[i*4+2]*.11) / 255, .62) * 1.12;
+    const P = [];
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { // Floyd-Steinberg dithering
+      const i = y * N + x, on = g[i] < .5, er = g[i] - (on ? 0 : 1);
+      if (on) P.push({ hx: x, hy: y, x: 0, y: 0, vx: 0, vy: 0 });
+      if (x < N - 1) g[i+1] += er * 7/16;
+      if (y < N - 1) { if (x) g[i+N-1] += er * 3/16; g[i+N] += er * 5/16; if (x < N - 1) g[i+N+1] += er / 16; }
+    }
+    left.classList.add('has-dots');
+    const size = cv.clientWidth * Math.min(devicePixelRatio || 1, 2), k = size / N;
+    cv.width = cv.height = size;
+    const ctx = cv.getContext('2d'); ctx.fillStyle = '#151515';
+    let raf = 0, visible = false, m = null;
+    const burst = pow => P.forEach(p => { const a = Math.random() * 6.283, v = Math.random() * pow; p.vx += Math.cos(a) * v; p.vy += Math.sin(a) * v; });
+    const frame = () => {
+      let busy = !!m;
+      ctx.clearRect(0, 0, size, size);
+      for (const p of P) {
+        if (m) {
+          const dx = p.x - m.x, dy = p.y - m.y, d = dx * dx + dy * dy;
+          if (d < 150) { const q = (1 - d / 150) * 1.6 / (Math.sqrt(d) + .1); p.vx += dx * q; p.vy += dy * q; }
+        }
+        p.vx = (p.vx + (p.hx - p.x) * .045) * .84; p.vy = (p.vy + (p.hy - p.y) * .045) * .84;
+        p.x += p.vx; p.y += p.vy;
+        if (!busy && Math.abs(p.vx) + Math.abs(p.vy) > .01) busy = true;
+        ctx.fillRect(p.x * k, p.y * k, k * .8, k * .8);
+      }
+      raf = busy && visible ? requestAnimationFrame(frame) : 0;
+    };
+    const wake = () => { if (!raf && visible) raf = requestAnimationFrame(frame); };
+    P.forEach(p => { p.x = reduceMotion ? p.hx : Math.random() * N; p.y = reduceMotion ? p.hy : Math.random() * N; });
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; wake(); }, { threshold: .3 }).observe(cv);
+    if (reduceMotion) return;
+    const at = e => { const r = cv.getBoundingClientRect(); m = { x: (e.clientX - r.left) / r.width * N, y: (e.clientY - r.top) / r.height * N }; wake(); };
+    cv.addEventListener('pointermove', at);
+    ['pointerleave', 'pointerup', 'pointercancel'].forEach(t => cv.addEventListener(t, () => { m = null; }));
+    cv.addEventListener('click', () => { m = null; burst(9); wake(); });
+  };
+  src.complete && src.naturalWidth ? build() : src.addEventListener('load', build);
+}
+
+// form helpers
+function markField(input, bad) {
+  const box = input.closest('.field');
+  box.classList.toggle('bad', bad); input.setAttribute('aria-invalid', bad);
+  box.classList.remove('shake');
+  if (bad) { void box.offsetWidth; box.classList.add('shake'); }
+}
+document.querySelectorAll('#form [required]').forEach(i => i.addEventListener('input', () => markField(i, false)));
+function swapLabel(btn, text) {
+  const l = btn.querySelector('.lbl');
+  clearTimeout(l.t); l.classList.add('out');
+  l.t = setTimeout(() => { l.textContent = text; l.classList.remove('out'); l.classList.add('pre'); void l.offsetWidth; l.classList.remove('pre'); }, reduceMotion ? 0 : 180);
+}
+function confetti(from) {
+  if (reduceMotion) return;
+  const cv = document.createElement('canvas'), r = from.getBoundingClientRect(), c = cv.getContext('2d');
+  cv.className = 'confetti'; cv.width = innerWidth; cv.height = innerHeight; document.body.append(cv);
+  const cols = ['#ffe500', '#e3262e', '#21759b', '#151515', '#ffffff'];
+  const bits = Array.from({ length: 110 }, () => {
+    const a = -Math.PI / 2 + (Math.random() - .5) * 1.9, v = 380 + Math.random() * 620;
+    return { x: r.left + r.width / 2, y: r.top, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: Math.random() * 6, vr: (Math.random() - .5) * 14, s: 6 + Math.random() * 7, c: cols[Math.random() * 5 | 0], round: Math.random() < .3 };
+  });
+  const t0 = performance.now(); let prev = t0;
+  requestAnimationFrame(function fly(t) {
+    const dt = Math.min((t - prev) / 1000, 1 / 30), age = t - t0; prev = t;
+    if (age > 2600) return cv.remove();
+    c.clearRect(0, 0, cv.width, cv.height); c.globalAlpha = clamp((2600 - age) / 600, 0, 1);
+    for (const b of bits) {
+      b.vy += 1100 * dt; b.vx *= 1 - 1.4 * dt; b.vy *= 1 - .9 * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.r += b.vr * dt;
+      c.save(); c.translate(b.x, b.y); c.rotate(b.r); c.fillStyle = b.c; c.strokeStyle = '#151515'; c.beginPath();
+      b.round ? c.arc(0, 0, b.s / 2, 0, 7) : c.rect(-b.s / 2, -b.s / 4, b.s, b.s / 2);
+      c.fill(); c.stroke(); c.restore();
+    }
+    requestAnimationFrame(fly);
+  });
+}
+
+// copy email: icon swap + toast
+$('#copy').addEventListener('click', async () => {
+  const b = $('#copy'), t = $('#toast');
+  let ok = true; try { await navigator.clipboard.writeText(CONFIG.email); } catch { ok = false; }
+  t.textContent = ok ? 'Email copied!' : CONFIG.email;
+  b.classList.toggle('done', ok); t.classList.add('on');
+  clearTimeout(b.t); b.t = setTimeout(() => { b.classList.remove('done'); t.classList.remove('on'); }, 2200);
 });
 
 /* ================= reveal on scroll ================= */
