@@ -69,7 +69,7 @@
         { "@type": "ListItem", "position": 3, "item": { "@type": "WebSite", "name": "MedCPD", "url": "https://medcpd.co.uk/", "description": "Searchable CPD course marketplace for UK doctors built with Directorist.", "creator": { "@id": "https://kamran-portfolio-mu.vercel.app/#person" } } },
         { "@type": "ListItem", "position": 4, "item": { "@type": "WebSite", "name": "HALO Courses", "url": "https://halocourses.co.uk/", "description": "Booking site for HALO (High Acuity, Low Occurrence) procedures training with WooCommerce and Stripe.", "creator": { "@id": "https://kamran-portfolio-mu.vercel.app/#person" } } },
         { "@type": "ListItem", "position": 5, "item": { "@type": "WebSite", "name": "MLA Mastery", "url": "https://mlamastery.co.uk/", "description": "Video-learning platform for UKMLA AKT and PLAB 1 on Tutor LMS with a custom child theme and plugin.", "creator": { "@id": "https://kamran-portfolio-mu.vercel.app/#person" } } },
-        { "@type": "ListItem", "position": 6, "item": { "@type": "WebApplication", "name": "KMU Mock Exams", "url": "https://kmu-mock-exams.vercel.app/", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "description": "Next.js timed mock-exam platform with 2,752 checked MCQs for final-year MBBS students.", "creator": { "@id": "https://kamran-portfolio-mu.vercel.app/#person" } } },
+        { "@type": "ListItem", "position": 6, "item": { "@type": "WebApplication", "name": "KMU Mock Exams", "url": "https://kmu-mock-exams.vercel.app/", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "description": "Next.js timed mock-exam platform with 154 mock exams and 13,004 checked MCQs for 3rd, 4th and final-year MBBS students at 16 colleges.", "creator": { "@id": "https://kamran-portfolio-mu.vercel.app/#person" } } },
         { "@type": "ListItem", "position": 7, "item": { "@type": "WebSite", "name": "CourseLink", "url": "https://course-link.co.uk/", "description": "Free national NHS training marketplace and skills passport on a custom WordPress theme.", "creator": { "@id": "https://kamran-portfolio-mu.vercel.app/#person" } } },
         { "@type": "ListItem", "position": 8, "item": { "@type": "WebSite", "name": "Medical Minds", "url": "https://medicalminds.co.uk/", "description": "Free online emergency-medicine academy built on LearnPress.", "creator": { "@id": "https://kamran-portfolio-mu.vercel.app/#person" } } }
       ]
@@ -455,7 +455,7 @@ footer{padding:120px clamp(16px,4vw,40px) 40px;text-align:center;overflow:hidden
         <li><h3><a href="https://medcpd.co.uk/">MedCPD</a></h3><p>Searchable CPD course marketplace for UK doctors, with filters for specialty, date, price and location and listings from several providers. Hello Elementor, Directorist.</p></li>
         <li><h3><a href="https://halocourses.co.uk/">HALO Courses</a></h3><p>Booking site for HALO (High Acuity, Low Occurrence) procedures training in the UK and Switzerland, with online booking and Stripe checkout. Elementor, WooCommerce, Stripe.</p></li>
         <li><h3><a href="https://mlamastery.co.uk/">MLA Mastery</a></h3><p>Video-learning platform for UKMLA AKT and PLAB 1 with courses by clinical area, video chapters, progress tracking and student dashboards. Tutor LMS, custom child theme, custom plugin.</p></li>
-        <li><h3><a href="https://kmu-mock-exams.vercel.app/">KMU Mock Exams</a></h3><p>Timed mock-exam web app for final-year MBBS students across 9 colleges: 30 papers and 2,752 checked MCQs. Next.js, React, Vercel.</p></li>
+        <li><h3><a href="https://kmu-mock-exams.vercel.app/">KMU Mock Exams</a></h3><p>Timed mock-exam web app for 3rd, 4th and final-year MBBS students across 16 colleges: 154 mock exams and 13,004 checked MCQs. Next.js, React, Vercel.</p></li>
         <li><h3><a href="https://course-link.co.uk/">CourseLink</a></h3><p>Free national marketplace for NHS training with a verified skills passport, now in a Greater Manchester pilot. Custom WordPress theme, Elementor.</p></li>
         <li><h3><a href="https://medicalminds.co.uk/">Medical Minds</a></h3><p>Free online emergency-medicine academy written by NHS clinicians, with lessons, quizzes and saved progress. LearnPress, WooCommerce, Astra.</p></li>
       </ul>
@@ -639,7 +639,7 @@ const CONFIG = {
       desc: "Video-learning platform for UKMLA AKT and PLAB 1, taught by a consultant: courses organised by clinical area, video chapters, progress tracking and student dashboards. Built on a custom child theme and plugin.",
       size: "w6", stack: "Tutor LMS · custom child theme · custom plugin · Elementor", note: "fully custom" },
     { title: "KMU Mock Exams", tag: "next.js app", url: "https://kmu-mock-exams.vercel.app/", image: "images/kmu-mock-exams.jpg",
-      desc: "Timed mock exams from final-year MBBS past papers for 9 Khyber Pakhtunkhwa medical colleges: 30 papers, 2,752 checked MCQs, a server-kept exam clock, answers that save instantly, explanations and results by subject.",
+      desc: "Timed mock exams for 3rd, 4th and final-year MBBS students at 16 Khyber Pakhtunkhwa medical colleges: 154 exams, 13,004 checked MCQs, a server-kept exam clock, answers that save instantly, explanations, daily practice and leaderboards.",
       size: "w6b", stack: "Next.js · React · user accounts · Vercel", note: "not just WordPress!" },
     { title: "CourseLink", tag: "custom theme", url: "https://course-link.co.uk/", image: "images/courselink.jpg",
       desc: "A free national marketplace for NHS training: trusts list courses at no cost, and clinicians book places, store their certificates and share a verified skills passport with every trust they work in. Now in a Greater Manchester pilot.",
@@ -654,7 +654,7 @@ const CONFIG = {
     "I currently work with <u>Manchester Medical Academy</u>, where I build and run the websites for the academy and its partner course providers. That includes WooCommerce course booking, Stripe payments, a multi-provider CPD directory, and keeping everything fast and up to date.",
     "I like sites that are quick to load, easy for clients to edit, and that just work when someone's trying to book."
   ],
-  stats: [ ["8","live sites"], ["16+","courses bookable online"], ["2,752","exam questions served"] ],
+  stats: [ ["8","live sites"], ["20","courses bookable online"], ["13,004","checked exam questions"], ["154","mock exams"], ["16","medical colleges covered"] ],
   steps: [
     ["Chat & plan",      "We talk goals, pages, content and budget. I send a clear scope."],
     ["Design → build",   "Elementor or blocks, set up so you can edit everything yourself."],

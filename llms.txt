@@ -17,6 +17,6 @@ Contact: kamranjouhar37@gmail.com · LinkedIn: https://www.linkedin.com/in/miang
 - [MedCPD](https://medcpd.co.uk/): CPD course marketplace for UK doctors (Directorist)
 - [HALO Courses](https://halocourses.co.uk/): HALO procedures training booking site (WooCommerce, Stripe)
 - [MLA Mastery](https://mlamastery.co.uk/): UKMLA AKT and PLAB 1 video-learning platform (Tutor LMS, custom child theme and plugin)
-- [KMU Mock Exams](https://kmu-mock-exams.vercel.app/): Next.js timed mock-exam app with 2,752 MCQs
+- [KMU Mock Exams](https://kmu-mock-exams.vercel.app/): Next.js timed mock-exam app with 154 mock exams and 13,004 MCQs for 16 medical colleges
 - [CourseLink](https://course-link.co.uk/): NHS training marketplace and skills passport (custom WordPress theme)
 - [Medical Minds](https://medicalminds.co.uk/): free online emergency-medicine academy (LearnPress)
