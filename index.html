@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://kamran-portfolio-mu.vercel.app/">
 <meta property="og:site_name" content="Miangul Kamran Jouhar">
 <meta property="og:title" content="Miangul Kamran Jouhar — WordPress Developer">
-<meta property="og:description" content="Custom WordPress themes and plugins, WooCommerce + Stripe booking sites and e-learning platforms. 8 live projects.">
+<meta property="og:description" content="Custom WordPress themes and plugins, WooCommerce + Stripe booking sites and e-learning platforms. 9 live projects.">
 <meta property="og:image" content="https://kamran-portfolio-mu.vercel.app/images/kamran-600.jpg">
 <meta property="og:image:alt" content="Photo of Miangul Kamran Jouhar">
 <meta property="profile:first_name" content="Miangul Kamran">
@@ -71,7 +71,8 @@
         { "@type": "ListItem", "position": 5, "item": { "@type": "WebSite", "name": "MLA Mastery", "url": "https://mlamastery.co.uk/", "description": "Video-learning platform for UKMLA AKT and PLAB 1 on Tutor LMS with a custom child theme and plugin.", "creator": { "@id": "https://kamran-portfolio-mu.vercel.app/#person" } } },
         { "@type": "ListItem", "position": 6, "item": { "@type": "WebApplication", "name": "KMU Mock Exams", "url": "https://kmu-mock-exams.vercel.app/", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "description": "Next.js timed mock-exam platform with 154 mock exams and 13,004 checked MCQs for 3rd, 4th and final-year MBBS students at 16 colleges.", "creator": { "@id": "https://kamran-portfolio-mu.vercel.app/#person" } } },
         { "@type": "ListItem", "position": 7, "item": { "@type": "WebSite", "name": "CourseLink", "url": "https://course-link.co.uk/", "description": "Free national NHS training marketplace and skills passport on a custom WordPress theme.", "creator": { "@id": "https://kamran-portfolio-mu.vercel.app/#person" } } },
-        { "@type": "ListItem", "position": 8, "item": { "@type": "WebSite", "name": "Medical Minds", "url": "https://medicalminds.co.uk/", "description": "Free online emergency-medicine academy built on LearnPress.", "creator": { "@id": "https://kamran-portfolio-mu.vercel.app/#person" } } }
+        { "@type": "ListItem", "position": 8, "item": { "@type": "WebSite", "name": "Medical Minds", "url": "https://medicalminds.co.uk/", "description": "Free online emergency-medicine academy built on LearnPress.", "creator": { "@id": "https://kamran-portfolio-mu.vercel.app/#person" } } },
+        { "@type": "ListItem", "position": 9, "item": { "@type": "WebSite", "name": "MASH Courses", "url": "https://mashcourses.co.uk/", "description": "Booking site for paediatric simulation and procedural sedation courses, on a custom WordPress theme and plugin with WooCommerce.", "creator": { "@id": "https://kamran-portfolio-mu.vercel.app/#person" } } }
       ]
     },
     {
@@ -199,8 +200,8 @@ img,svg{display:block}
 .works{display:grid;grid-template-columns:repeat(12,1fr);gap:70px 28px}
 .work{position:relative;grid-column:span 12}
 .work.w7{grid-column:span 7}.work.w5{grid-column:span 5;margin-top:120px}
-.work.w6{grid-column:span 6}.work.w6b{grid-column:span 6;margin-top:80px}
-@media (max-width:820px){.work,.work.w7,.work.w5,.work.w6,.work.w6b{grid-column:span 12;margin-top:0}}
+.work.w6{grid-column:span 6}.work.w6b{grid-column:span 6;margin-top:80px}.work.w8c{grid-column:3/span 8}
+@media (max-width:820px){.work,.work.w7,.work.w5,.work.w6,.work.w6b,.work.w8c{grid-column:span 12;margin-top:0}}
 .frame{position:relative;aspect-ratio:16/10;border:2px solid var(--line);border-radius:3px;background:repeating-linear-gradient(-45deg,transparent 0 9px,var(--hatch) 9px 10.5px);overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
 .work:nth-child(odd) .frame{transform:rotate(-.6deg)}
 .work:nth-child(even) .frame{transform:rotate(.5deg)}
@@ -454,6 +455,7 @@ footer{padding:120px clamp(16px,4vw,40px) 40px;text-align:center;overflow:hidden
         <li><h3><a href="https://mapscourses.co.uk/">MAPS Courses</a></h3><p>Procedural-skills and simulation courses (suturing, chest drains, safe sedation) with Stripe checkout and course videos. Elementor Pro, WooCommerce, Stripe, WPForms.</p></li>
         <li><h3><a href="https://medcpd.co.uk/">MedCPD</a></h3><p>Searchable CPD course marketplace for UK doctors, with filters for specialty, date, price and location and listings from several providers. Hello Elementor, Directorist.</p></li>
         <li><h3><a href="https://halocourses.co.uk/">HALO Courses</a></h3><p>Booking site for HALO (High Acuity, Low Occurrence) procedures training in the UK and Switzerland, with online booking and Stripe checkout. Elementor, WooCommerce, Stripe.</p></li>
+        <li><h3><a href="https://mashcourses.co.uk/">MASH Courses</a></h3><p>Booking site for hands-on paediatric simulation and procedural sedation courses, with dates, venues and fees shown up front and online booking. Custom theme, custom plugin, WooCommerce.</p></li>
         <li><h3><a href="https://mlamastery.co.uk/">MLA Mastery</a></h3><p>Video-learning platform for UKMLA AKT and PLAB 1 with courses by clinical area, video chapters, progress tracking and student dashboards. Tutor LMS, custom child theme, custom plugin.</p></li>
         <li><h3><a href="https://kmu-mock-exams.vercel.app/">KMU Mock Exams</a></h3><p>Timed mock-exam web app for 3rd, 4th and final-year MBBS students across 16 colleges: 154 mock exams and 13,004 checked MCQs. Next.js, React, Vercel.</p></li>
         <li><h3><a href="https://course-link.co.uk/">CourseLink</a></h3><p>Free national marketplace for NHS training with a verified skills passport, now in a Greater Manchester pilot. Custom WordPress theme, Elementor.</p></li>
@@ -635,18 +637,21 @@ const CONFIG = {
     { title: "HALO Courses", tag: "woocommerce", url: "https://halocourses.co.uk/", image: "images/halo-courses.jpg",
       desc: "Newly launched booking site for HALO (High Acuity, Low Occurrence) procedures training: hands-on emergency procedure courses in the UK and Switzerland, with live places, online booking and Stripe checkout.",
       size: "w6b", stack: "Elementor · WooCommerce · Stripe", note: "just launched!" },
+    { title: "MASH Courses", tag: "custom theme", url: "https://mashcourses.co.uk/", image: "images/mash-courses.jpg",
+      desc: "Booking site for hands-on simulation training in paediatric emergencies and procedural sedation. Each course shows its next date, venue and fee, and clinicians can pick a date and book online.",
+      size: "w6", stack: "Custom theme · custom plugin · WooCommerce · Elementor" },
     { title: "MLA Mastery", tag: "custom plugin", url: "https://mlamastery.co.uk/", image: "images/mla-mastery.jpg",
       desc: "Video-learning platform for UKMLA AKT and PLAB 1, taught by a consultant: courses organised by clinical area, video chapters, progress tracking and student dashboards. Built on a custom child theme and plugin.",
-      size: "w6", stack: "Tutor LMS · custom child theme · custom plugin · Elementor", note: "fully custom" },
+      size: "w6b", stack: "Tutor LMS · custom child theme · custom plugin · Elementor", note: "fully custom" },
     { title: "KMU Mock Exams", tag: "next.js app", url: "https://kmu-mock-exams.vercel.app/", image: "images/kmu-mock-exams.jpg",
       desc: "Timed mock exams for 3rd, 4th and final-year MBBS students at 16 Khyber Pakhtunkhwa medical colleges: 154 exams, 13,004 checked MCQs, a server-kept exam clock, answers that save instantly, explanations, daily practice and leaderboards.",
-      size: "w6b", stack: "Next.js · React · user accounts · Vercel", note: "not just WordPress!" },
+      size: "w6", stack: "Next.js · React · user accounts · Vercel", note: "not just WordPress!" },
     { title: "CourseLink", tag: "custom theme", url: "https://course-link.co.uk/", image: "images/courselink.jpg",
       desc: "A free national marketplace for NHS training: trusts list courses at no cost, and clinicians book places, store their certificates and share a verified skills passport with every trust they work in. Now in a Greater Manchester pilot.",
-      size: "w6", stack: "WordPress · custom courselink theme · Elementor", note: "NHS pilot, live now" },
+      size: "w6b", stack: "WordPress · custom courselink theme · Elementor", note: "NHS pilot, live now" },
     { title: "Medical Minds", tag: "lms", url: "https://medicalminds.co.uk/", image: "images/medical-minds.jpg",
       desc: "Free online emergency medicine academy written by NHS clinicians. Its first course, HALO, has bite-size lessons, end-of-module quizzes with explanations, free sign-up and progress saved on any device.",
-      size: "w6b", stack: "WordPress · LearnPress · WooCommerce · Astra", note: "e-learning" }
+      size: "w8c", stack: "WordPress · LearnPress · WooCommerce · Astra", note: "e-learning" }
   ],
   stack: ["WordPress","Elementor Pro","WooCommerce","Stripe","Astra","Gutenberg","PHP","HTML & CSS","JavaScript","Next.js","React","Directorist","Tutor LMS","LearnPress","WPForms","LiteSpeed Cache","Jetpack","Google Site Kit","MySQL","cPanel"],
   about: [
@@ -654,7 +659,7 @@ const CONFIG = {
     "I currently work with <u>Manchester Medical Academy</u>, where I build and run the websites for the academy and its partner course providers. That includes WooCommerce course booking, Stripe payments, a multi-provider CPD directory, and keeping everything fast and up to date.",
     "I like sites that are quick to load, easy for clients to edit, and that just work when someone's trying to book."
   ],
-  stats: [ ["8","live sites"], ["20","courses bookable online"], ["13,004","checked exam questions"], ["154","mock exams"], ["16","medical colleges covered"] ],
+  stats: [ ["9","live sites"], ["20","courses bookable online"], ["13,004","checked exam questions"], ["154","mock exams"], ["16","medical colleges covered"] ],
   steps: [
     ["Chat & plan",      "We talk goals, pages, content and budget. I send a clear scope."],
     ["Design → build",   "Elementor or blocks, set up so you can edit everything yourself."],

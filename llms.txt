@@ -16,6 +16,7 @@ Contact: kamranjouhar37@gmail.com · LinkedIn: https://www.linkedin.com/in/miang
 - [MAPS Courses](https://mapscourses.co.uk/): procedural-skills courses with Stripe checkout (Elementor Pro, WooCommerce)
 - [MedCPD](https://medcpd.co.uk/): CPD course marketplace for UK doctors (Directorist)
 - [HALO Courses](https://halocourses.co.uk/): HALO procedures training booking site (WooCommerce, Stripe)
+- [MASH Courses](https://mashcourses.co.uk/): paediatric simulation and sedation course booking (custom theme, custom plugin, WooCommerce)
 - [MLA Mastery](https://mlamastery.co.uk/): UKMLA AKT and PLAB 1 video-learning platform (Tutor LMS, custom child theme and plugin)
 - [KMU Mock Exams](https://kmu-mock-exams.vercel.app/): Next.js timed mock-exam app with 154 mock exams and 13,004 MCQs for 16 medical colleges
 - [CourseLink](https://course-link.co.uk/): NHS training marketplace and skills passport (custom WordPress theme)
