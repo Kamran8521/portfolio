@@ -140,8 +140,6 @@ img,svg{display:block}
 
 /* ---------- HERO ---------- */
 .hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 16px 10vh;overflow:hidden}
-.bgword{position:absolute;top:22vh;left:50%;transform:translateX(-50%);white-space:nowrap;font-family:var(--hand);font-weight:700;font-size:clamp(110px,20vw,300px);color:var(--yellow-soft);line-height:1;pointer-events:none;user-select:none;animation:drift 18s ease-in-out infinite alternate}
-@keyframes drift{to{transform:translateX(-56%)}}
 
 .lanyard{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;transform-origin:top center;margin-top:-2px;will-change:transform}
 .js .lanyard{transform:translateY(-120vh)} /* hidden until the drop-in starts */
@@ -163,7 +161,13 @@ img,svg{display:block}
 
 .hello{position:relative;z-index:2;text-align:center;margin-top:34px}
 .hello h1{font-family:var(--marker);font-size:clamp(46px,9vw,96px);font-weight:400;line-height:1;letter-spacing:.02em}
-.hello p{font-size:clamp(16px,2vw,20px);margin-top:12px;max-width:560px}
+.hello p{font-size:clamp(16px,2vw,20px);margin:12px auto 0;max-width:560px}
+.hello .line{font-family:var(--hand);font-weight:700;font-size:clamp(29px,4vw,44px);line-height:1.15;margin:12px auto 0;max-width:none}
+.line span{white-space:nowrap}
+.line button{position:relative;font:inherit;color:inherit;cursor:pointer;border:2px solid var(--ink);border-radius:10px;background:var(--yellow);padding:0 .38em .06em;line-height:1.05;box-shadow:3px 3px 0 var(--ink);transform:rotate(-2deg);transition:transform .12s,box-shadow .12s}
+.line button:hover{transform:rotate(-2deg) translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.line button:active{transform:rotate(-2deg) translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.line svg{position:absolute;right:-13px;bottom:-15px;width:25px;height:25px;pointer-events:none}
 .hello .hi{font-family:var(--hand);font-size:24px;color:var(--ink-soft)}
 .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:22px}
 .btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--hand);font-weight:700;font-size:22px;padding:6px 22px;border:2px solid var(--ink);border-radius:40px;box-shadow:3px 3px 0 var(--ink);transition:transform .15s,box-shadow .15s}
@@ -415,8 +419,6 @@ footer{padding:120px clamp(16px,4vw,40px) 40px;text-align:center;overflow:hidden
 
 <!-- ================= HERO ================= -->
 <section class="hero" id="top">
-  <div class="bgword" data-c="bgword"></div>
-
   <div class="lanyard" id="lanyard">
     <div class="strap"></div>
     <div class="hang">
@@ -436,6 +438,7 @@ footer{padding:120px clamp(16px,4vw,40px) 40px;text-align:center;overflow:hidden
   <div class="hello">
     <div class="hi">hello!! 👋</div>
     <h1 id="heroName">I'M <span data-c="nameUpper">KAMRAN</span><span class="sr-only"> — Miangul Kamran Jouhar, WordPress Developer</span></h1>
+    <p class="line">You sketch it. <span>I make it <button type="button" id="clickMe">click<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5l14.5 9-6.4 1.3 3.7 6.9-3.1 1.7-3.7-7L5 19z" fill="#fff" stroke="#151515" stroke-width="1.8" stroke-linejoin="round"/></svg></button></span></p>
     <p data-c="tagline">A WordPress developer building fast, bookable, easy-to-manage websites, currently powering course sites for Manchester Medical Academy.</p>
     <div class="cta">
       <a href="#contact" class="btn btn-ink">Hire me <i>→</i></a>
@@ -618,7 +621,6 @@ footer{padding:120px clamp(16px,4vw,40px) 40px;text-align:center;overflow:hidden
 const CONFIG = {
   name: "Miangul Kamran Jouhar",
   shortName: "Kamran",
-  bgword: "wordpress dev",
   sticky: "need a website?",
   since: "since 2025",
   tagline: "A WordPress developer building fast, bookable, easy-to-manage websites, currently powering course sites for Manchester Medical Academy.",
@@ -689,7 +691,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const short = CONFIG.shortName || CONFIG.name;
 const fill = {
-  name: CONFIG.name, short, nameUpper: short.toUpperCase(), bgword: CONFIG.bgword,
+  name: CONFIG.name, short, nameUpper: short.toUpperCase(),
   sticky: CONFIG.sticky, since: CONFIG.since, tagline: CONFIG.tagline, workRange: CONFIG.workRange
 };
 document.querySelectorAll('[data-c]').forEach(el => {
@@ -901,14 +903,6 @@ document.querySelectorAll('.frame').forEach(fr => {
   fr.addEventListener('pointerleave', () => { fr.style.removeProperty('--rx'); fr.style.removeProperty('--ry'); });
 });
 
-// parallax on the big background word
-if (!reduceMotion) {
-  const bg = $('.bgword'); let mx = 0, my = 0;
-  const move = () => { if (scrollY < innerHeight) bg.style.translate = `${mx}px ${my + scrollY * .3}px`; };
-  addEventListener('mousemove', e => { mx = (e.clientX / innerWidth - .5) * -50; my = (e.clientY / innerHeight - .5) * -26; move(); });
-  addEventListener('scroll', move, { passive: true });
-}
-
 // sketch -> live slider: plays a little sweep the first time you see it
 {
   const ba = $('#ba'), inp = ba.querySelector('input'), [tl, tr] = ba.querySelectorAll('.ba-tag');
@@ -1024,6 +1018,9 @@ function confetti(from) {
     requestAnimationFrame(fly);
   });
 }
+
+// hero line: the word "click" really clicks
+$('#clickMe').addEventListener('click', e => confetti(e.currentTarget));
 
 // copy email: icon swap + toast
 $('#copy').addEventListener('click', async () => {
