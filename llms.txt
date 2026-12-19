@@ -9,6 +9,7 @@ Contact: kamranjouhar37@gmail.com · LinkedIn: https://www.linkedin.com/in/miang
 ## Portfolio
 
 - [Portfolio home](https://kamran-portfolio-mu.vercel.app/): projects, services, about and contact
+- [CV (PDF)](https://kamran-portfolio-mu.vercel.app/Miangul-Kamran-Jouhar-CV.pdf): one-page CV with skills, experience, projects and education
 
 ## Projects
 
